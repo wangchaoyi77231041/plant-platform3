@@ -1,0 +1,190 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+/* 头部样式：背景图 + 文字居中 */
+header {
+  background: url('images/header-bg.jpg') center/cover no-repeat; /* 替换为头部背景图路径 */
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+/* 头部半透明遮罩（增强文字可读性） */
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.header-container {
+  position: relative; /* 让文字在遮罩上层 */
+  z-index: 1;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+header p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 主内容区：限制宽度 + 居中 */
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* 植物画廊标题 */
+.plants-gallery h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #2c5f2d; /* 植物主题绿色 */
+}
+
+/* 植物卡片网格：响应式布局 */
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.plant-card {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease; /*  hover 上移动画 */
+}
+
+.plant-card:hover {
+  transform: translateY(-5px);
+}
+
+.plant-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* 保持图片比例，填充容器 */
+}
+
+.plant-card p {
+  padding: 1rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* 登录按钮区域 */
+.cta-section {
+  text-align: center;
+  margin: 3rem 0;
+}
+
+.btn {
+  background-color: #4CAF50; /* 植物绿作为主色 */
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 50px; /* 圆角按钮 */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.btn i {
+  margin-right: 0.5rem; /* 图标与文字间距 */
+}
+
+.btn:hover {
+  background-color: #388E3C; /*  hover 加深颜色 */
+}
+
+/* 页脚样式 */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background-color: #333;
+  color: white;
+}
+
+/* 模态框：覆盖整个屏幕，默认隐藏 */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000; /* 确保在最上层 */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5); /* 半透明背景 */
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto; /* 垂直居中，水平居中 */
+  padding: 1rem;
+  border: 1px solid #888;
+  width: 90%;
+  max-width: 800px; /* 限制模态框宽度 */
+  border-radius: 8px;
+  position: relative;
+}
+
+/* 关闭按钮 */
+.close-btn {
+  color: #aaa;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  color: black;
+  text-decoration: none;
+}
+
+/* 响应式调整：小屏幕下优化布局 */
+@media (max-width: 768px) {
+  header {
+    height: 40vh; /* 缩小头部高度 */
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .plants-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* 缩小卡片宽度 */
+  }
+}

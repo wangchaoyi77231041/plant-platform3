@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>找到你心怡的植物</title>
+  <link rel="stylesheet" href="plantUI.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  
+  <header>
+    <div class="header-container">
+      <h1>找到你心怡的植物</h1>
+      <p>探索、发现属于你的理想植物伙伴</p>
+    </div>
+  </header>
+  <main>
+    <!-- 植物画廊 -->
+    <section class="plants-gallery">
+      <h2>植物精选</h2>
+      <div class="plants-grid">
+        <!-- 植物卡片：替换 src 为实际图片路径 -->
+        <div class="plant-card">
+          <img src="plants-gallery/plant1.jpg" alt="多肉植物">
+          <p>多肉植物</p>
+        </div>
+        <div class="plant-card">
+          <img src="plants-gallery/plant2.jpg" alt="绿萝">
+          <p>绿萝</p>
+        </div>
+        <div class="plant-card">
+          <img src="plants-gallery/plant3.jpg" alt="龟背竹">
+          <p>龟背竹</p>
+        </div>
+        <div class="plant-card">
+          <img src="plants-gallery/plant4.jpg" alt="茉莉花">
+          <p>茉莉花</p>
+        </div>
+        <div class="plant-card">
+          <img src="plants-gallery/plant5.jpg" alt="虎皮兰">
+          <p>虎皮兰</p>
+        </div>
+        <div class="plant-card">
+          <img src="plants-gallery/plant6.jpg" alt="琴叶榕">
+          <p>琴叶榕</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 登录按钮区域 -->
+    <section class="cta-section">
+      <button id="login-btn" class="btn">
+        <i class="fas fa-sign-in-alt"></i> 登录/探索
+      </button>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer>
+    <p>&copy; 2025 找到你心怡的植物 | 探索植物之美</p>
+  </footer>
+
+  <!-- Typeform 模态框（点击按钮后弹出） -->
+  <div id="typeform-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <!-- Typeform 嵌入容器：替换为你的表单链接标识 -->
+      <div 
+        class="typeform-container" 
+        data-tf-widget="UIkwXEMu" 
+        data-tf-opacity="100" 
+        data-tf-iframe-props="title=植物网站登录表单" 
+        style="width:100%;height:500px;"
+      ></div>
+    </div>
+  </div>
+
+  <!-- Typeform 官方嵌入脚本 -->
+  <script src="//embed.typeform.com/next/embed.js"></script>
+  <script>
+    // 模态框交互逻辑
+    const modal = document.getElementById('typeform-modal');
+    const loginBtn = document.getElementById('login-btn');
+    const closeBtn = document.querySelector('.close-btn');
+
+    // 点击“登录”按钮，显示模态框
+    loginBtn.addEventListener('click', () => {
+      modal.style.display = 'block';
+    });
+
+    // 点击“关闭”按钮，隐藏模态框
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    // 点击模态框外部区域，隐藏模态框
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
